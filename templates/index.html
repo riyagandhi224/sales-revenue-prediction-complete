@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            text-align: center;
+            margin: 0;
+            padding-top: 60px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 500px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #4b0082;
+            font-size: 32px;
+        }
+
+        p {
+            color: gray;
+        }
+
+        input {
+            width: 85%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f0f4ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📊 Sales Prediction</h1>
+    <p>Enter advertising budget (in ₹ Lakhs)</p>
+
+    <form action="/predict" method="post">
+        <input type="number" step="any" name="tv" placeholder="📺 TV Spend" required><br>
+        <input type="number" step="any" name="radio" placeholder="📻 Radio Spend" required><br>
+        <input type="number" step="any" name="newspaper" placeholder="📰 Newspaper Spend" required><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    <!-- Display results -->
+    <div class="result">{{ prediction_text }}</div>
+    <div class="result" style="color: blue;">{{ profit_text }}</div>
+    <div class="result" style="color: green;">{{ total_text }}</div>
+
+</div>
+
+</body>
+</html>
